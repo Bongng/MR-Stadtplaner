@@ -40,8 +40,51 @@
   </a-scene>
 
   <script>
-    
+     var stadt = document.getElementById('stadt');
+
+    function baue(typ) {
+      var objekt = document.createElement('a-entity');
+      var x = (Math.random() - 0.5) * 2.0;
+      var z = (Math.random() - 0.5) * 2.0;
+      objekt.setAttribute('position', x + ' 0.02 ' + z);
+
+      if (typ === 'haus') {
+        var wand = document.createElement('a-box');
+        wand.setAttribute('position', '0 0.1 0');
+        wand.setAttribute('width', '0.22');
+        wand.setAttribute('height', '0.2');
+        wand.setAttribute('depth', '0.22');
+        wand.setAttribute('color', 'whitesmoke');
+
+        var dach = document.createElement('a-cone');
+        dach.setAttribute('position', '0 0.26 0');
+        dach.setAttribute('radius-bottom', '0.18');
+        dach.setAttribute('height', '0.12');
+        dach.setAttribute('color', 'firebrick');
+
+        objekt.appendChild(wand);
+        objekt.appendChild(dach);
+      } else if (typ === 'baum') {
+        var stamm = document.createElement('a-cylinder');
+        stamm.setAttribute('position', '0 0.06 0');
+        stamm.setAttribute('radius', '0.02');
+        stamm.setAttribute('height', '0.12');
+        stamm.setAttribute('color', 'saddlebrown');
+
+        var krone = document.createElement('a-cone');
+        krone.setAttribute('position', '0 0.18 0');
+        krone.setAttribute('radius-bottom', '0.09');
+        krone.setAttribute('height', '0.18');
+        krone.setAttribute('color', 'forestgreen');
+
+        objekt.appendChild(stamm);
+        objekt.appendChild(krone);
+      }
+
+      stadt.appendChild(objekt);
+    }
   </script>
+
 
 </body>
 </html>
